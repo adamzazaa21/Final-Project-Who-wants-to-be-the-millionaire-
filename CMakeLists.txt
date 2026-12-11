@@ -13,5 +13,8 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(raylib)
 
-add_executable(Final main.cpp)
+add_executable(Final
+    main.cpp
+    Buttons.cpp
+)
 target_link_libraries(Final PRIVATE raylib)
