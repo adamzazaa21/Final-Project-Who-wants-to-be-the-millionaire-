@@ -1,48 +1,45 @@
-// Class for characters the presenter and the player
-
-#include <iostream> 
 #ifndef BUTTONS_H
 #define BUTTONS_H
+
 #include "raylib.h"
+#include <iostream>
+#include <string>
+
 using namespace std;
+
 class Buttons {
-    public:
-    Buttons()=default;
-    Buttons(int x, int y, int w, int h, Color color, Font font,int size, const char* text, bool clicked, Color textColor);
-    int GetPosX(){
-    return posX;
-   }
-   int GetPosY(){
-    return posY;
-   }
-   void RenderButton();
-   int GetWidth(){
-    return width;
-   }
-    int GetHeight(){
-    return height;
-   }
-    bool IsitClicked(){
-    return isClicked;
-   }
-   int GetFontSize(){
-        return buttonFontSize;
-   }
-    private:
-    int posX=0;
-    int posY=0;
-    int width=0;
-    int height=0;
-    bool isClicked=false;
-    Color buttonColor;
-    Font buttonFont;
-    Rectangle buttonRec;
-    const char* buttonText=nullptr;
-    Color textcolor;
-    int buttonFontSize=0;
+public:
+    Buttons(Rectangle rec, const std::string& text, Font f, float size, Color background, Color textCol);
+
+    bool Update(); // True when clicked, base is false
+    void Draw() const;
+
+    void SetLabel(const string& newLabel) {
+        label = newLabel; // label is the text name
+    }
+    void SetEnabled(bool value) {
+        enabled = value; 
+        pressStarted = false;
+    }
+    Rectangle GetBounds() const {
+        return recSize;
+    }
+    float GetRecWidth() const {
+        return recSize.width;
+    }
+    float GetRecHeight() const {
+        return recSize.height;
+    }
+private:
+    bool IsHovered() const;
+    Rectangle recSize;
+    string label;
+    Font font;
+    float fontSize;
+    Color color;
+    Color textColor;
+    bool enabled = true;
+    bool pressStarted = false; // a switch: Pressed or not pressed
 };
-
-
-
 
 #endif
