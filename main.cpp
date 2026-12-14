@@ -18,6 +18,13 @@ const Color DarkBlue = { 7, 27, 43, 255 };
 const Color NiceBlue = { 22, 125, 141, 255 };
 const Color SkyBlue = { 185, 228, 232, 255 };
 const Color Creamy = { 238, 238, 238, 255 };
+// enum learned from https://www.geeksforgeeks.org/enum-in-cpp/
+enum pages {
+   Main, 
+   Game, 
+   Final_Result
+
+};
 
 int main() {
     
