@@ -1,35 +1,66 @@
 #include "Buttons.h"
 using namespace std;
 #include <iostream>
-Buttons::Buttons(int x, int y, int w, int h, Color color, Font font, int size, const char* text, bool clicked, Color textColor) {
-    posX=x;
-    posY=y;
-    width=w;
-    height=h;
-    buttonColor=color;
-    buttonFont=font;
-    buttonFontSize=size;
-    buttonText=text;
-    isClicked=clicked;
-    buttonRec={static_cast<float>(posX), static_cast<float>(posY), static_cast<float>(width), static_cast<float>(height)};
-    buttonText=text;
-    isClicked=clicked;
-    buttonRec={static_cast<float>(posX), static_cast<float>(posY), static_cast<float>(width), static_cast<float>(height)};
-    textcolor=textColor;
+#include "raylib.h"
+#include <string>
 
+
+// Rectangle(left, top, width, height)
+Buttons::Buttons(Rectangle rec, // Vector of the rectangle
+    const string& text,         // text
+    Font f,                     // font
+    float size,                 // font size
+    Color background,           // background color
+    Color textCol)              // text color
+{
+    recSize = rec;
+    label = text;
+    font = f;
+    fontSize = size;
+    color = background;
+    textColor = textCol;
 }
 
-// Forward declaration of DrawRectangleWithText
-void DrawRectangleWithText(Rectangle rec, const char* text, Font font, Color color, Color textColor);
+bool Buttons::IsHovered() const {
+    return CheckCollisionPointRec(GetMousePosition(), recSize); // checks if the button is hovered
+}
 
-void Buttons::RenderButton(){
-    DrawRectangleRec(buttonRec, buttonColor);
+bool Buttons::Update() {
+    if (!enabled) {
+        return false;
+    }
+
+    // if the button is clicked
+    if (IsHovered() && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+        pressStarted = true;
+    }
+
+    if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT)) {
+        bool clicked = pressStarted && IsHovered(); // if the mouse is hovered and clicked, clicked is true
+        pressStarted = false; // then the button will be started
+        return clicked; // return true
+    }
+    return false;
+}
+
+void Buttons::Draw() const {
+    Color fill = color; // the button's color
+    if (!enabled) {
+        fill = Fade(color, 0.4f); // from raylib library
+    }
+    else if (pressStarted && IsHovered()){
+        fill = ColorBrightness(color, -0.25f);
+    }
     
-    // Calculate text position to center it in the rectangle
-    Vector2 textSize = MeasureTextEx(buttonFont, buttonText, buttonFont.baseSize, 0);
-    Vector2 textPosition = { buttonRec.x + (buttonRec.width - textSize.x) / 2, buttonRec.y + (buttonRec.height - textSize.y) / 2 };
-    
-    // Draw the text
-    DrawTextEx(buttonFont, buttonText, textPosition, buttonFont.baseSize, 0, textcolor);
-    
+    else if (IsHovered()) {
+        fill = ColorBrightness(color, 0.2f); // brighter by a factor of 0.2
+    }
+
+    DrawRectangleRounded(recSize, 0.25f, 8, fill); // drawing a rounded rectangle 
+
+    // this part draws the text in the middle of the button
+    float spacing = fontSize / 10.0f;
+    Vector2 size = MeasureTextEx(font, label.c_str(), fontSize, spacing);  // measuring the text size
+    Vector2 pos = { recSize.x + (recSize.width - size.x) / 2, recSize.y + (recSize.height - size.y) / 2 };
+    DrawTextEx(font, label.c_str(), pos, fontSize, spacing, textColor);
 }
