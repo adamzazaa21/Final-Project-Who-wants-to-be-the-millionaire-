@@ -43,10 +43,11 @@ int main() {
     Buttons exitButton({ screenWidth /2.0f - 150.0f, screenHeight / 2.0f + 80.0f, 300, 100 }, "Exit", Roberto, 60.0f, NiceBlue, Creamy);
     
     // Creating four buttons for the four answers at the bottom
-    Buttons answerButton1({ 0.0f,     (screenHeight * (3.0f / 8.0f)) + 200.0f,   650.0f, 150.0f }, "A. ", Roberto, 40.0f, NiceBlue, Creamy);
-    Buttons answerButton2({ screenWidth / 2.0f,     (screenHeight * (3.0f / 8.0f)) + 200.0f,   650.0f, 150.0f }, "B. ", Roberto, 40.0f, NiceBlue, Creamy);
-    Buttons answerButton3({ 0.0f,    screenWidth / 2.0f,   650.0f, 150.0f }, "C. ", Roberto, 40.0f, NiceBlue, Creamy);
-    Buttons answerButton4({ screenWidth / 2.0f,     screenWidth / 2.0f,   650.0f, 150.0f }, "D. ", Roberto, 40.0f, NiceBlue, Creamy);
+    // Buttons constructor (Vector of the rectangle, text, font, font size, background color, text color)
+    Buttons answerButton1({ 20.0f, 500.0f, 620.0f, 140.0f }, "A. ", Roberto, 40.0f, NiceBlue, Creamy);
+    Buttons answerButton2({ 660.0f, 500.0f, 620.0f, 140.0f }, "B. ", Roberto, 40.0f, NiceBlue, Creamy);
+    Buttons answerButton3({ 20.0f, 650.0f, 620.0f, 140.0f }, "C. ", Roberto, 40.0f, NiceBlue, Creamy);
+    Buttons answerButton4({ 660.0f, 650.0f, 620.0f, 140.0f }, "D. ", Roberto, 40.0f, NiceBlue, Creamy);
 
     while (!WindowShouldClose()) {
         BeginDrawing();
