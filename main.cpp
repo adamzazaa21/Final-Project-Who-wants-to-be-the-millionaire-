@@ -44,10 +44,10 @@ int main() {
     
     // Creating four buttons for the four answers at the bottom
     // Buttons constructor (Vector of the rectangle, text, font, font size, background color, text color)
-    Buttons answerButton1({ 20.0f, 500.0f, 620.0f, 140.0f }, "A. ", Roberto, 40.0f, NiceBlue, Creamy);
-    Buttons answerButton2({ 660.0f, 500.0f, 620.0f, 140.0f }, "B. ", Roberto, 40.0f, NiceBlue, Creamy);
-    Buttons answerButton3({ 20.0f, 650.0f, 620.0f, 140.0f }, "C. ", Roberto, 40.0f, NiceBlue, Creamy);
-    Buttons answerButton4({ 660.0f, 650.0f, 620.0f, 140.0f }, "D. ", Roberto, 40.0f, NiceBlue, Creamy);
+    Buttons answerButton1({ 20.0f, 580.0f, 620.0f, 100.0f }, "A. ", Roberto, 40.0f, NiceBlue, Creamy);
+    Buttons answerButton2({ 660.0f, 580.0f, 620.0f, 100.0f }, "B. ", Roberto, 40.0f, NiceBlue, Creamy);
+    Buttons answerButton3({ 20.0f, 690.0f, 620.0f, 100.0f }, "C. ", Roberto, 40.0f, NiceBlue, Creamy);
+    Buttons answerButton4({ 660.0f, 690.0f, 620.0f, 100.0f }, "D. ", Roberto, 40.0f, NiceBlue, Creamy);
 
     while (!WindowShouldClose()) {
         BeginDrawing();
