@@ -43,11 +43,11 @@ int main() {
     Buttons exitButton({ screenWidth /2.0f - 150.0f, screenHeight / 2.0f + 80.0f, 300, 100 }, "Exit", Roberto, 60.0f, NiceBlue, Creamy);
     
     // Creating four buttons for the four answers at the bottom
-    // Buttons constructor (Vector of the rectangle, text, font, font size, background color, text color)
-    Buttons answerButton1({ 20.0f, 580.0f, 620.0f, 100.0f }, "A. ", Roberto, 40.0f, NiceBlue, Creamy);
-    Buttons answerButton2({ 660.0f, 580.0f, 620.0f, 100.0f }, "B. ", Roberto, 40.0f, NiceBlue, Creamy);
-    Buttons answerButton3({ 20.0f, 690.0f, 620.0f, 100.0f }, "C. ", Roberto, 40.0f, NiceBlue, Creamy);
-    Buttons answerButton4({ 660.0f, 690.0f, 620.0f, 100.0f }, "D. ", Roberto, 40.0f, NiceBlue, Creamy);
+    // Buttons constructor (Vector for the rectangle, text, font, font size, background color, text color)
+    Buttons answerButtonA({ 20.0f, 580.0f, 620.0f, 100.0f }, "A. ", Roberto, 40.0f, NiceBlue, Creamy);
+    Buttons answerButtonB({ 660.0f, 580.0f, 620.0f, 100.0f }, "B. ", Roberto, 40.0f, NiceBlue, Creamy);
+    Buttons answerButtonC({ 20.0f, 690.0f, 620.0f, 100.0f }, "C. ", Roberto, 40.0f, NiceBlue, Creamy);
+    Buttons answerButtonD({ 660.0f, 690.0f, 620.0f, 100.0f }, "D. ", Roberto, 40.0f, NiceBlue, Creamy);
 
     while (!WindowShouldClose()) {
         BeginDrawing();
@@ -73,14 +73,19 @@ int main() {
                 // Clearing the leftovers
                 ClearBackground(DarkBlue);
 
-                // Displaying the answer buttons
-                answerButton1.Draw();
-                answerButton2.Draw();
-                answerButton3.Draw();
-                answerButton4.Draw();
+                // Drawing the buttons
+                answerButtonA.Draw();
+                answerButtonB.Draw();
+                answerButtonC.Draw();
+                answerButtonD.Draw();
                 break;
             case FINAL_PAGE:
-                // Final page logic goes here
+
+                // Clearing the leftovers
+                ClearBackground(DarkBlue);
+
+
+
                 break;
         }
 
