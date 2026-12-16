@@ -6,13 +6,13 @@ using namespace std;
 #include "Game.h"
 #include "Buttons.h"
 
-
+    Font Roberto = LoadFont("assets/Roberto.ttf");
 
 extern const Color NiceBlue;   // delete these two lines if the colors are
 extern const Color Creamy;     // defined in a header that you include instead
 
 QuizGame::QuizGame(Font font) : font(font), currentQuestion(0) {}
-
+// Helper functions suggested by ChatGPT to read and trim lines from a file when prompted how to read a text file in C++ and trim whitespace from each line. The ReadLines function reads lines from a file and trims whitespace using the Trim function. The Trim function removes leading and trailing whitespace characters from a string.
 string QuizGame::Trim(const string& s) {
     size_t a = s.find_first_not_of(" \t\r\n");
     if (a == string::npos) return "";
@@ -83,7 +83,7 @@ string QuizGame::ChoiceText(int q, int i) const {
 
 void QuizGame::DrawQuestion() const {
     
-  //  DrawTextEx(font, linkedQuestion[currentQuestion].c_str(), { 90, 150 }, 36.0f, 2.0f, Creamy);
+   DrawTextEx(font, linkedQuestion[currentQuestion].c_str(), { 100, 390 }, 36.0f, 2.0f, Creamy);
 
     for (int i = 0; i < 4; i++) {
         Rectangle r = ChoiceRect(i);
@@ -92,6 +92,7 @@ void QuizGame::DrawQuestion() const {
         DrawTextEx(font, label.c_str(), { r.x + 20, r.y + 30 }, 28.0f, 2.0f, Creamy);
     }
 }
+
 
 int QuizGame::GetClickedChoice() const {
     if (!IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) return -1;
@@ -105,6 +106,10 @@ bool QuizGame::IsCorrect(int choice) const {
     return Trim(linkedRightAnswer[currentQuestion]) == Trim(ChoiceText(currentQuestion, choice));
 }
 
+
+void QuizGame::NextQuestion()        { currentQuestion++; }
+bool QuizGame::IsFinished() const    { return currentQuestion >= (int)linkedQuestion.size(); }
+int  QuizGame::Total() const         { return (int)linkedQuestion.size(); }
 void QuizGame::NextQuestion()        { currentQuestion++; }
 bool QuizGame::IsFinished() const    { return currentQuestion >= (int)linkedQuestion.size(); }
 int  QuizGame::Total() const         { return (int)linkedQuestion.size(); }
