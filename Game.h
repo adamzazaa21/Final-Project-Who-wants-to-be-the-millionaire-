@@ -13,7 +13,7 @@ public:
     void Reset();                       
 
     void DrawQuestion() const;         
-    int  GetClickedChoice() const;      1
+    int  GetClickedChoice() const;      
     bool IsCorrect(int choice) const;   
 
     void NextQuestion();
