@@ -16,5 +16,6 @@ FetchContent_MakeAvailable(raylib)
 add_executable(Final
     main.cpp
     Buttons.cpp
+    Games.cpp
 )
 target_link_libraries(Final PRIVATE raylib)
