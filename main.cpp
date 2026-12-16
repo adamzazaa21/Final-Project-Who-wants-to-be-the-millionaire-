@@ -26,10 +26,15 @@ int main() {
     
     Page currentPage = MAIN; // the current page is the main page
 
+    SetConfigFlags(FLAG_MSAA_4X_HINT); // This is called anti-aliasing and it is to smooth the edges and make the fonts better. I asked Gemini why the fonts looks bad even though we use custom fonts and it suggested this tool
+    
     InitWindow(screenWidth, screenHeight, "Who Wants to Be a Millionaire?");
     SetTargetFPS(60);
-    const Font Roberto = LoadFont("assets\\Roberto.ttf"); // Load font 
-    const Font RobItalics = LoadFont("assets\\Roberto.Italics.ttf"); // Load font
+
+    Font Roberto = LoadFontEx("assets/Roberto.ttf", 60, nullptr, 0);
+    SetTextureFilter(Roberto.texture, TEXTURE_FILTER_BILINEAR);
+    const Font RobItalics = LoadFontEx("assets\\Roberto.Italics.ttf", 60, nullptr, 0); // Load font
+    SetTextureFilter(RobItalics.texture, TEXTURE_FILTER_BILINEAR); 
 
     // the title
     const char* title = "Who Wants to Be a Millionaire?";
@@ -55,11 +60,16 @@ int main() {
     // loading the logo from raylib
     Texture2D logo = LoadTexture("assets\\Logo.png");
     Vector2 posLogo = { 500.0f, 80.0f };
-    const float scale = 0.3f; // 50% of original size
+    const float scale = 0.3f;
+
+    // craeting color gradient for the BG
+    Color top    = { 3, 12, 25, 255 };
+    Color bottom = { 12, 45, 75, 255 };
 
     while (!WindowShouldClose()) {
         BeginDrawing();
-        ClearBackground(DarkBlue);
+
+        DrawRectangleGradientV(0, 0, screenWidth, screenHeight, top, bottom); // Craetes a wonderful BG
 
         switch (currentPage) {
             case MAIN:
@@ -79,7 +89,7 @@ int main() {
             case GAME:
 
                 // Clearing the leftovers
-                ClearBackground(DarkBlue);
+                DrawRectangleGradientV(0, 0, screenWidth, screenHeight, top, bottom);
 
                 // Drawing the buttons
                 answerButtonA.Draw();
@@ -91,13 +101,16 @@ int main() {
                 DrawRectangleRounded(askingRec, 0.25f, 8, NiceBlue);
                 //          logo, x, y, tint(white is normal)
                 DrawTextureEx(logo, posLogo, 0.0f, scale, WHITE);
+
+                // Creates a good BG behind the logo
+                DrawCircleGradient(screenWidth / 2, 250, 350, Fade(NiceBlue, 0.35f), BLANK);
+
+
                 break;
             case FINAL_PAGE:
 
                 // Clearing the leftovers
-                ClearBackground(DarkBlue);
-
-
+                DrawRectangleGradientV(0, 0, screenWidth, screenHeight, top, bottom)
 
                 break;
         }
