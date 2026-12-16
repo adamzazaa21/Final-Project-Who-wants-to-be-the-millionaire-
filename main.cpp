@@ -34,7 +34,7 @@ int main() {
     // the title
     const char* title = "Who Wants to Be a Millionaire?";
     Vector2 textSize = MeasureTextEx(RobItalics, title, 60.0f, 2.0f);
-    Vector2 position = { (screenWidth - textSize.x) / 2.0f, 150.0f }; // width, height
+    Vector2 posTitle = { (screenWidth - textSize.x) / 2.0f, 150.0f }; // width, height
 
     // play button
     Buttons playButton({ screenWidth /2.0f - 150.0f, screenHeight / 2.0f - 60.0f, 300, 100 }, "Play!", Roberto, 60.0f, NiceBlue, Creamy);
@@ -44,10 +44,18 @@ int main() {
     
     // Creating four buttons for the four answers at the bottom
     // Buttons constructor (Vector for the rectangle, text, font, font size, background color, text color)
-    Buttons answerButtonA({ 20.0f, 580.0f, 620.0f, 100.0f }, "A. ", Roberto, 40.0f, NiceBlue, Creamy);
+    Buttons answerButtonA({ 20.0f,  580.0f, 620.0f, 100.0f }, "A. ", Roberto, 40.0f, NiceBlue, Creamy);
     Buttons answerButtonB({ 660.0f, 580.0f, 620.0f, 100.0f }, "B. ", Roberto, 40.0f, NiceBlue, Creamy);
-    Buttons answerButtonC({ 20.0f, 690.0f, 620.0f, 100.0f }, "C. ", Roberto, 40.0f, NiceBlue, Creamy);
+    Buttons answerButtonC({ 20.0f,  690.0f, 620.0f, 100.0f }, "C. ", Roberto, 40.0f, NiceBlue, Creamy);
     Buttons answerButtonD({ 660.0f, 690.0f, 620.0f, 100.0f }, "D. ", Roberto, 40.0f, NiceBlue, Creamy);
+
+    // Asking rectangle above the choices
+    Rectangle askingRec = { 20.0f, 400.0f, 1260.0f, 150.0f };
+
+    // loading the logo from raylib
+    Texture2D logo = LoadTexture("assets\\Logo.png");
+    Vector2 posLogo = { 500.0f, 80.0f };
+    const float scale = 0.3f; // 50% of original size
 
     while (!WindowShouldClose()) {
         BeginDrawing();
@@ -56,7 +64,7 @@ int main() {
         switch (currentPage) {
             case MAIN:
                 // Who Wants to Be a Millionaire? title
-                DrawTextEx(RobItalics, title, position, 60.0f, 2.0f, Creamy);
+                DrawTextEx(RobItalics, title, posTitle, 60.0f, 2.0f, Creamy);
                 playButton.Draw(); // Displaying the play button
                 exitButton.Draw(); // Displaying the exit button
 
@@ -78,6 +86,11 @@ int main() {
                 answerButtonB.Draw();
                 answerButtonC.Draw();
                 answerButtonD.Draw();
+
+                // Drawing the asking rectangle
+                DrawRectangleRounded(askingRec, 0.25f, 8, NiceBlue);
+                //          logo, x, y, tint(white is normal)
+                DrawTextureEx(logo, posLogo, 0.0f, scale, WHITE);
                 break;
             case FINAL_PAGE:
 
