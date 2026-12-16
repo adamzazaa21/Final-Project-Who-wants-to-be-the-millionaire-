@@ -5,6 +5,7 @@
 
 #include "raylib.h"
 #include "Buttons.h"
+#include "Game.h"
 #include <vector>
 #include <string>
 #include <iostream>
