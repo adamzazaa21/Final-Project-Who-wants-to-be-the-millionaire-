@@ -2,7 +2,8 @@
 // Font: https://fonts.google.com/
 // raylib functions: https://www.raylib.com/cheatsheet/raylib_cheatsheet_v5.5.pdf
 // Color gradients: https://colorhunt.co/palette/071b2b167d8db9e4e8eeeeee
-// Background sound: https://pixabay.com/sound-effects/search/correct%20answer/?pagi=2
+// Sound effects: https://pixabay.com/sound-effects/search/correct%20answer/?pagi=2
+// Background sound: https://pixabay.com/music/search/thinking/
 
 #include "raylib.h"
 #include "Buttons.h"
@@ -78,8 +79,20 @@ int main() {
     SetConfigFlags(FLAG_MSAA_4X_HINT); 
 
     InitWindow(screenWidth, screenHeight, "Who Wants to Be a Millionaire?");
-    cout << "Working directory: " << GetWorkingDirectory() << endl; // test
+    Image icon = LoadImage("assets\\Logo.png");
+    SetWindowIcon(icon);
+    UnloadImage(icon);        // the window keeps its own copy
     InitAudioDevice();
+
+    Music menuMusic = LoadMusicStream("assets\\BGMusic.mp3");
+    PlayMusicStream(menuMusic);
+    // MUSIC FADE IN/OUT
+    const float musicVolumeStart = 0.5f;
+    float musicVolume = musicVolumeStart;
+    bool musicFading = false;
+    const float fadeSeconds = 2.0f;
+    SetMusicVolume(menuMusic, musicVolume);
+
     SetTargetFPS(60);
 
     Font Roberto = LoadFontEx("assets\\Roberto.ttf", 60, nullptr, 0);
@@ -90,13 +103,13 @@ int main() {
     // the title
     const char* title = "Who Wants to Be a Millionaire?";
     Vector2 textSize = MeasureTextEx(RobItalics, title, 60.0f, 2.0f);
-    Vector2 posTitle = { (screenWidth - textSize.x) / 2.0f, 150.0f }; // width, height
+    Vector2 posTitle = { (screenWidth - textSize.x) / 2.0f, 100.0f }; // width, height
 
     // play button
-    Buttons playButton({ screenWidth /2.0f - 150.0f, screenHeight / 2.0f - 60.0f, 300, 100 }, "Play!", Roberto, 60.0f, NiceBlue, Creamy);
+    Buttons playButton({ screenWidth /2.0f - 150.0f, screenHeight / 2.0f - 60.0f + 150.0f, 300, 100 }, "Play!", Roberto, 60.0f, NiceBlue, Creamy);
 
     // exit button       {x, y, width, height}
-    Buttons exitButton({ screenWidth /2.0f - 150.0f, screenHeight / 2.0f + 80.0f, 300, 100 }, "Exit", Roberto, 60.0f, NiceBlue, Creamy);
+    Buttons exitButton({ screenWidth /2.0f - 150.0f, screenHeight / 2.0f + 80.0f + 130.0f, 300, 100 }, "Exit", Roberto, 60.0f, NiceBlue, Creamy);
 
     // play again button (final page)
     Buttons againButton({ screenWidth / 2.0f - 200.0f, 520.0f, 400, 100 }, "Play Again", Roberto, 60.0f, NiceBlue, Creamy);
@@ -120,6 +133,9 @@ int main() {
     Vector2 posLogo = { 500.0f, 80.0f };
     const float scale = 0.3f;
 
+    // logo position is calculated so it is centered on the screen
+    float logoX = (screenWidth - logo.width * scale) / 2.0f;
+
     // craeting color gradient for the BG
     Color top    = { 3, 12, 25, 255 };
     Color bottom = { 12, 45, 75, 255 };
@@ -139,6 +155,16 @@ int main() {
 
     while (!WindowShouldClose() && !exitRequested) {
 
+        UpdateMusicStream(menuMusic); // playing the music
+        if (musicFading) {
+        musicVolume -= (musicVolumeStart / fadeSeconds) * GetFrameTime();
+        if (musicVolume <= 0.0f) {
+            musicVolume = 0.0f;
+            StopMusicStream(menuMusic);   // now it's silent, so stopping is safe
+            musicFading = false;
+        }
+    SetMusicVolume(menuMusic, musicVolume);
+}
         BeginDrawing();
 
         DrawRectangleGradientV(0, 0, screenWidth, screenHeight, top, bottom); // Craetes a wonderful BG
@@ -147,13 +173,18 @@ int main() {
             case MAIN:
                 // title: Who Wants to Be a Millionaire? 
                 DrawTextEx(RobItalics, title, posTitle, 60.0f, 2.0f, Creamy);
+
+                // drawing the logo
+                DrawCircleGradient(screenWidth / 2, 400, 250, Fade(NiceBlue, 0.35f), BLANK);
+                DrawTextureEx(logo, { logoX, 180.0f }, 0.0f, scale, WHITE);
+
                 playButton.Draw(); // Displaying the play button
                 exitButton.Draw(); // Displaying the exit button
 
                 // test
-                if (!loaded) {
-                    DrawTextEx(Roberto, "Questions failed to load - see console", { 330.0f, 700.0f }, 28.0f, 2.8f, WrongRed);
-                }
+                // if (!loaded) {
+                //     DrawTextEx(Roberto, "Questions failed to load - see console", { 330.0f, 700.0f }, 28.0f, 2.8f, WrongRed);
+                // }
 
                 if (playButton.Update()) { // means if the play button is clicked
                     game.Start(15);                    // 15 random questions
@@ -166,6 +197,8 @@ int main() {
                 }
                 break;
             case GAME: {
+
+                musicFading = true;
 
                 if (!answered) {
                     for (int i = 0; i < 4; i++) {
@@ -245,9 +278,14 @@ int main() {
             }
         }
 
+
         EndDrawing();
     }
 
+    UnloadMusicStream(menuMusic);
+    UnloadSound(correctSound);
+    UnloadSound(wrongSound);
+    CloseAudioDevice();
     CloseWindow();
     return 0;
 }
