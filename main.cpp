@@ -256,7 +256,7 @@ Buttons backButton({ screenWidth / 2.0f - 200.0f, 640.0f, 400, 100 }, "Back", Ro
                 }
                 break;
            case GAME: {
-              musicfading = true; // fade out the music when the game starts
+              musicFading = true; // fade out the music when the game starts
  
                 if (!answered) {
                     for (int i = 0; i < 4; i++) {
