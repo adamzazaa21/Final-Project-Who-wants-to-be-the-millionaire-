@@ -1,25 +1,29 @@
 #include <iostream>
-# include <fstream>
+#include <fstream>
 #include <string>
-using namespace std;
 #include "raylib.h"
 #include "Game.h"
 #include "Buttons.h"
+#include <cstdlib>   // rand, srand
+#include <ctime>     // time
+using namespace std;
 
-    Font Roberto = LoadFont("assets/Roberto.ttf");
 
-extern const Color NiceBlue;   // delete these two lines if the colors are
-extern const Color Creamy;     // defined in a header that you include instead
+/* Helper functions suggested by ChatGPT to read and trim lines from a file when prompted how to read a text file in C++ and 
+trim whitespace from each line. The ReadLines function reads lines from a file and trims whitespace using the Trim function.
+The Trim function removes leading and trailing whitespace characters from a string.*/
 
-QuizGame::QuizGame(Font font) : font(font), currentQuestion(0) {}
-// Helper functions suggested by ChatGPT to read and trim lines from a file when prompted how to read a text file in C++ and trim whitespace from each line. The ReadLines function reads lines from a file and trims whitespace using the Trim function. The Trim function removes leading and trailing whitespace characters from a string.
-string QuizGame::Trim(const string& s) {
-    size_t a = s.find_first_not_of(" \t\r\n");
-    if (a == string::npos) return "";
-    size_t b = s.find_last_not_of(" \t\r\n");
-    return s.substr(a, b - a + 1);
+// this trims the whitespace from the beginning and end of the string parameter
+string QuizGame::Trim(const string& str) {
+    size_t a = str.find_first_not_of(" \t\r\n");
+    if (a == string::npos) {
+        return "";
+    }
+    size_t b = str.find_last_not_of(" \t\r\n");
+    return str.substr(a, b - a + 1);
 }
 
+// ReadLines is useful to read the txt files and store them into a vector, then it returns this vector
 vector<string> QuizGame::ReadLines(const string& filename) {
     vector<string> lines;
     ifstream inFS(filename);
@@ -35,81 +39,66 @@ vector<string> QuizGame::ReadLines(const string& filename) {
     return lines;
 }
 
-bool QuizGame::Load() {
-    questions = ReadLines("questions.txt");
-    choices   = ReadLines("choices.txt");
-    answers   = ReadLines("answers.txt");
-
-    linkedQuestion.clear();  linkedRightAnswer.clear();
-    linkedChoiceA.clear();   linkedChoiceB.clear();
-    linkedChoiceC.clear();   linkedChoiceD.clear();
-
-    if (questions.empty()) { cout << "Error: no questions loaded." << endl; return false; }
-    if (choices.size() != questions.size() * 4) {
-        cout << "Error: expected " << questions.size() * 4 << " choices, found " << choices.size() << "." << endl;
-        return false;
-    }
-    if (answers.size() != questions.size()) {
-        cout << "Error: expected " << questions.size() << " answers, found " << answers.size() << "." << endl;
-        return false;
-    }
-
-    for (size_t i = 0; i < questions.size(); ++i) {
-        size_t base = i * 4;
-        linkedQuestion.push_back(questions[i]);
-        linkedChoiceA.push_back(choices[base]);
-        linkedChoiceB.push_back(choices[base + 1]);
-        linkedChoiceC.push_back(choices[base + 2]);
-        linkedChoiceD.push_back(choices[base + 3]);
-        linkedRightAnswer.push_back(answers[i]);
-    }
-    currentQuestion = 0;
-    return true;
-}
-
-void QuizGame::Reset() { currentQuestion = 0; }
-
-Rectangle QuizGame::ChoiceRect(int i) {
-    float w = 520, h = 90;
-    return { 60 + (i % 2) * (w + 40), 480 + (i / 2) * (h + 30), w, h };
-}
-
-string QuizGame::ChoiceText(int q, int i) const {
-    if (i == 0) return linkedChoiceA[q];
-    if (i == 1) return linkedChoiceB[q];
-    if (i == 2) return linkedChoiceC[q];
-    return linkedChoiceD[q];
-}
-// used chatgpt to help me center the choices and the question on the rectangle 
-void QuizGame::DrawQuestion() const {
+bool QuizGame::Load(const string& questionsFile, const string& choicesFile, const string& answersFile) {
     
-   DrawTextEx(font, linkedQuestion[currentQuestion].c_str(), { 100, 390 }, 36.0f, 2.0f, Creamy);
+    srand(time(0)); 
 
-    for (int i = 0; i < 4; i++) {
-        Rectangle r = ChoiceRect(i);
-        DrawRectangleRounded(r, 0.2f, 4, NiceBlue);
-        string label = string(1, 'A' + i) + ". " + ChoiceText(currentQuestion, i);
-        DrawTextEx(font, label.c_str(), { r.x + 20, r.y + 30 }, 28.0f, 2.0f, Creamy);
+    vector<string> QuestionsFileVector = ReadLines(questionsFile);
+    vector<string> ChoicesFileVector   = ReadLines(choicesFile);
+    vector<string> AnswersFileVector   = ReadLines(answersFile);
+    
+    pool.clear(); // clears the questions in pool so it doesn't add the same question
+
+    /* these conditionals just checks if the files are loaded and if the number of each question 
+    and its choices are correct so there wouldn't be much mistakes */
+
+    if (QuestionsFileVector.empty()) {
+        cout << "Error: no questions loaded." << endl;
+        return false;
     }
-}
-
-
-int QuizGame::GetClickedChoice() const {
-    if (!IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) return -1;
-    for (int i = 0; i < 4; i++) {
-        if (CheckCollisionPointRec(GetMousePosition(), ChoiceRect(i))) return i;
+    if (ChoicesFileVector.size() != QuestionsFileVector.size() * 4) {
+        cout << "Error: expected " << QuestionsFileVector.size() * 4 << " choices, found " << ChoicesFileVector.size() << "." << endl;
+        return false;
     }
-    return -1;
+    if (AnswersFileVector.size() != QuestionsFileVector.size()) {
+        cout << "Error: expected " << QuestionsFileVector.size() << " answers, found " << AnswersFileVector.size() << "." << endl;
+        return false;
+    }
+
+    /* this loops through the question's vector to access all question we have in the questions file */
+    for (unsigned int i = 0; i < QuestionsFileVector.size(); i++) { 
+        int correct = -1; // the default value of the correct answer
+        for (int c = 0; c < 4; c++) {
+            if (ChoicesFileVector[i * 4 + c] == AnswersFileVector[i]) correct = c; // finds the correct answer from the 4 choices
+        }
+        if (correct == -1) { // in case there is no correct answer
+            cout << "Warning: answer of question " << i + 1 << " is not among its choices. Skipped." << endl;
+            continue;
+        }
+        
+        // add the 4 choices pool into the pool vector
+        pool.push_back(Question(QuestionsFileVector[i], ChoicesFileVector[i * 4], ChoicesFileVector[i * 4 + 1], ChoicesFileVector[i * 4 + 2], ChoicesFileVector[i * 4 + 3], correct));
+    }
+    return !pool.empty();
 }
 
-bool QuizGame::IsCorrect(int choice) const {
-    return Trim(linkedRightAnswer[currentQuestion]) == Trim(ChoiceText(currentQuestion, choice));
+void QuizGame::Start(int count) {
+
+    deck = pool; // copy all questions
+
+    // shuffle: swap each card with a random one at or before it
+    for (int i = (int)deck.size() - 1; i > 0; i--) {
+        int j = rand() % (i + 1); // random number from 0 to i
+        swap(deck[i], deck[j]);
+    }
+
+    if ((int)deck.size() > count) deck.erase(deck.begin() + count, deck.end());
+    index = 0;
+    score = 0;
 }
 
-
-void QuizGame::NextQuestion()        { currentQuestion++; }
-bool QuizGame::IsFinished() const    { return currentQuestion >= (int)linkedQuestion.size(); }
-int  QuizGame::Total() const         { return (int)linkedQuestion.size(); }
-void QuizGame::NextQuestion()        { currentQuestion++; }
-bool QuizGame::IsFinished() const    { return currentQuestion >= (int)linkedQuestion.size(); }
-int  QuizGame::Total() const         { return (int)linkedQuestion.size(); }
+bool QuizGame::Answer(int choice) {
+    bool correct = (choice == deck[index].GetCorrect());
+    if (correct) score++;
+    return correct;
+}
