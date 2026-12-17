@@ -80,7 +80,7 @@ string QuizGame::ChoiceText(int q, int i) const {
     if (i == 2) return linkedChoiceC[q];
     return linkedChoiceD[q];
 }
-
+// used chatgpt to help me center the choices and the question on the rectangle 
 void QuizGame::DrawQuestion() const {
     
    DrawTextEx(font, linkedQuestion[currentQuestion].c_str(), { 100, 390 }, 36.0f, 2.0f, Creamy);
