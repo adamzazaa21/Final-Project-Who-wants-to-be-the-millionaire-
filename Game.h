@@ -8,7 +8,7 @@ using namespace std;
 
 class Question {
 public:
-    Question(const std::string& text, const std::string& a, const std::string& b, const std::string& c, const std::string& d, int correct) {
+    Question(const string& text, const string& a, const string& b, const string& c, const string& d, int correct) {
         this->text = text;
         this->correct = correct;
         choices[0] = a;
