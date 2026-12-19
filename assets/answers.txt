@@ -22,7 +22,7 @@ Penguin
 Antarctica
 George Orwell
 Oxygen
-100°C
+100 C
 Athens
 Seven
 Mount Everest
