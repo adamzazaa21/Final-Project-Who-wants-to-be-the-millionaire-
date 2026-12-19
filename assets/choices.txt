@@ -94,10 +94,10 @@ Helium
 Oxygen
 Neon
 Hydrogen
-50°C
-75°C
-100°C
-120°C
+50 C
+75 C
+100 C
+120 C
 Athens
 Sparta
 Thessaloniki
@@ -133,7 +133,7 @@ Santiago
 Seine
 Thames
 Rhine
-Rhône
+Nile
 Thames
 Seine
 Danube
