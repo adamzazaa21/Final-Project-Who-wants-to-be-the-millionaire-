@@ -30,6 +30,10 @@ public:
     float GetRecHeight() const {
         return recSize.height;
     }
+    void SetColor(Color newColor) {
+        color = newColor;
+    }
+   
 private:
     bool IsHovered() const;
     Rectangle recSize;
