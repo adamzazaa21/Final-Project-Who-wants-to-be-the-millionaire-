@@ -131,12 +131,12 @@ int main() {
 
     Page currentPage = MAIN; // the current page is the main page
 
-    /*// This is called anti-aliasing and it is to smooth the edges and make the fonts better. 
+    /*This is called anti-aliasing and it is to smooth the edges and make the fonts better. 
     I asked Gemini why the fonts looks bad even though we use custom fonts and it suggested this tool*/
     SetConfigFlags(FLAG_MSAA_4X_HINT); 
 
     InitWindow(screenWidth, screenHeight, "Who Wants to Be a Millionaire?");
-    Image icon = LoadImage("assets/Logo.png");
+Image icon = LoadImage("assets/logo.png");
     SetWindowIcon(icon);
     UnloadImage(icon);        // the window keeps its own copy
     InitAudioDevice();
@@ -152,9 +152,9 @@ int main() {
 
     SetTargetFPS(60);
 
-    Font Roberto = LoadFontEx("assets\\Roberto.ttf", 60, nullptr, 0);
+Font Roberto = LoadFontEx("assets/Roberto.ttf", 60, nullptr, 0);
     SetTextureFilter(Roberto.texture, TEXTURE_FILTER_BILINEAR);
-    const Font RobItalics = LoadFontEx("assets\\Roberto.Italics.ttf", 60, nullptr, 0); // Load font
+    const Font RobItalics = LoadFontEx("assets/Roberto.Italics.ttf", 60, nullptr, 0); // Load font
     SetTextureFilter(RobItalics.texture, TEXTURE_FILTER_BILINEAR);
 
     // the title
@@ -185,7 +185,7 @@ Buttons backButton({ screenWidth / 2.0f - 200.0f, 640.0f, 400, 100 }, "Back", Ro
     Rectangle askingRec = { 20.0f, 400.0f, 1260.0f, 150.0f };
 
     // loading the logo from raylib
-    Texture2D logo = LoadTexture("assets\\Logo.png");
+    Texture2D logo = LoadTexture("assets//logo.png");
     Vector2 posLogo = { 500.0f, 80.0f };
     const float scale = 0.3f;
 
@@ -197,12 +197,12 @@ Buttons backButton({ screenWidth / 2.0f - 200.0f, 640.0f, 400, 100 }, "Back", Ro
     Color bottom = { 12, 45, 75, 255 };
 
     QuizGame game;
-    bool loaded = game.Load("assets\\questions.txt", "assets\\choices.txt", "assets\\answers.txt");
+    bool loaded = game.Load("assets/questions.txt", "assets/choices.txt", "assets/answers.txt");
     if (!loaded) playButton.SetEnabled(false);
 
     // loading the sounds
-    Sound correctSound = LoadSound("assets\\Correct.mp3");
-    Sound wrongSound   = LoadSound("assets\\Wrong.mp3");
+    Sound correctSound = LoadSound("assets/Correct.mp3");
+    Sound wrongSound   = LoadSound("assets/Wrong.mp3");
 
     bool answered = false; // false = waiting for a click, true = showing green/red
     float revealTimer = 0.0f;
